@@ -3,8 +3,8 @@ from scipy.stats import ttest_ind, t
 
 df = pd.read_csv("Luggage.csv")
 
-wing_a = df[df["Wing"] == "A"]["Delivery_Time_Minutes"]
-wing_b = df[df["Wing"] == "B"]["Delivery_Time_Minutes"]
+wing_a = df[df["wing"] == "A"]["delivery_time_minutes"]
+wing_b = df[df["wing"] == "B"]["delivery_time_minutes"]
 
 alpha = 0.05
 

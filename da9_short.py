@@ -3,9 +3,9 @@ from scipy.stats import f_oneway, f
 
 df = pd.read_csv("AOVData.csv")
 
-petrol = df[df["Fuel_Type"] == "Petrol"]["Carbon_Emission_gkm"]
-diesel = df[df["Fuel_Type"] == "Diesel"]["Carbon_Emission_gkm"]
-cng = df[df["Fuel_Type"] == "CNG"]["Carbon_Emission_gkm"]
+petrol = df[df["fuel_type"] == "Petrol"]["carbon_emission_gkm"]
+diesel = df[df["fuel_type"] == "Diesel"]["carbon_emission_gkm"]
+cng = df[df["fuel_type"] == "CNG"]["carbon_emission_gkm"]
 
 alpha = 0.05
 

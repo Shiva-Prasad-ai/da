@@ -4,8 +4,8 @@ data = pd.read_csv("sat_score.csv")
 
 total_students = len(data)
 
-below_800 = (data["SAT_Score"] < 800).sum()
-above_1300 = (data["SAT_Score"] > 1300).sum()
+below_800 = (data["sat_score"] < 800).sum()
+above_1300 = (data["sat_score"] > 1300).sum()
 
 p_below_800 = below_800 / total_students
 p_above_1300 = above_1300 / total_students

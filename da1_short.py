@@ -3,11 +3,11 @@ import pandas as pd
 df = pd.read_csv("players_info.csv")
 
 fields = {
-    "Gender": "Gender",
-    "Batting Style": "Batting_Style",
-    "Bowling Style": "Bowling_Style",
-    "Player Position": "Position",
-    "Country": "Country"
+    "Gender": "gender",
+    "Batting Style": "batting_style",
+    "Bowling Style": "bowling_style",
+    "Player Position": "position",
+    "Country": "country"
 }
 
 for title, column in fields.items():

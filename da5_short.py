@@ -4,7 +4,7 @@ from scipy.stats import t
 
 data = pd.read_csv("InternetMobileTime.csv")
 
-sample = data["Mobile_Time_Minutes"]
+sample = data["mobile_time_minutes"]
 
 reference_mean = 144
 alpha = 0.05

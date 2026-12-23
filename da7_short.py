@@ -4,8 +4,8 @@ from scipy.stats import t
 
 df = pd.read_csv("Concrete.csv")
 
-strength_2 = df["Strength_2_Days"]
-strength_7 = df["Strength_7_Days"]
+strength_2 = df["strength_2_days"]
+strength_7 = df["strength_7_days"]
 
 alpha = 0.01
 
