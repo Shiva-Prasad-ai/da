@@ -1,35 +1,20 @@
 import pandas as pd
-from scipy.stats import f_oneway, f
 
-df = pd.read_csv("AOVData.csv")
+df = pd.read_csv("laptops.csv")
 
-petrol = df[df["fuel_type"] == "Petrol"]["carbon_emission_gkm"]
-diesel = df[df["fuel_type"] == "Diesel"]["carbon_emission_gkm"]
-cng = df[df["fuel_type"] == "CNG"]["carbon_emission_gkm"]
+numeric_cols = df.select_dtypes(include="number").columns
+corr_matrix = df[numeric_cols].corr()
 
-alpha = 0.05
+price_corr = corr_matrix["price"].sort_values(ascending=False)
 
-f_value, p_value = f_oneway(petrol, diesel, cng)
+print("Correlation Matrix:")
+print(corr_matrix.round(3))
 
-k = 3
-n = len(df)
+print("\nCorrelation with Laptop Price:")
+print(price_corr.round(4))
 
-df_between = k - 1
-df_within = n - k
+other_factors = price_corr.drop("price")
+strongest = other_factors.abs().idxmax()
 
-critical_f = f.ppf(1 - alpha, df_between, df_within)
-
-print("Mean Petrol:", round(petrol.mean(), 2))
-print("Mean Diesel:", round(diesel.mean(), 2))
-print("Mean CNG:", round(cng.mean(), 2))
-print("Degrees of freedom between:", df_between)
-print("Degrees of freedom within:", df_within)
-print("Calculated F-value:", round(f_value, 4))
-print("Critical F-value:", round(critical_f, 4))
-
-if f_value > critical_f:
-    print("Decision: Reject H0")
-    print("Conclusion: Mean carbon emission differs significantly across fuel types.")
-else:
-    print("Decision: Fail to reject H0")
-    print("Conclusion: No significant difference exists in mean carbon emission across fuel types.")
+print("\nStrongest Relationship with Price:")
+print(strongest, "=", round(other_factors[strongest], 4))

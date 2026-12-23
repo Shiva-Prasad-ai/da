@@ -1,35 +1,34 @@
 import pandas as pd
-import math
-from scipy.stats import t
+from scipy.stats import chi2_contingency, chi2
 
-df = pd.read_csv("Concrete.csv")
+data = {
+    "Promoted": [15, 16],
+    "Not_Promoted": [9, 15]
+}
 
-strength_2 = df["strength_2_days"]
-strength_7 = df["strength_7_days"]
+companies = ["A", "B"]
 
-alpha = 0.01
+table = pd.DataFrame(data, index=companies)
 
-n = len(df)
-df_value = n - 1
+chi_square, dof, expected = chi2_contingency(table, correction=False)
 
-difference = strength_2 - strength_7
+alpha = 0.05
 
-mean_difference = difference.mean()
-std_difference = difference.std()
+critical_value = chi2.ppf(1 - alpha, dof)
 
-t_value = mean_difference / (std_difference / math.sqrt(n))
+print("Observed Frequencies:")
+print(table)
 
-critical_t = t.ppf(alpha, df_value)
+print("\nExpected Frequencies:")
+print(expected.round(2))
 
-print("Mean strength at 2 days:", round(strength_2.mean(), 3))
-print("Mean strength at 7 days:", round(strength_7.mean(), 3))
-print("Degrees of freedom:", df_value)
-print("Calculated t-value:", round(t_value, 4))
-print("Critical t-value:", round(critical_t, 4))
+print("\nDegrees of freedom:", dof)
+print("Calculated Chi-Square:", round(chi_square, 4))
+print("Critical Chi-Square:", round(critical_value, 4))
 
-if t_value < critical_t:
+if chi_square > critical_value:
     print("Decision: Reject H0")
-    print("Conclusion: Mean strength at 2 days is significantly lower than at 7 days.")
+    print("Conclusion: Promotion status is associated with company origin.")
 else:
     print("Decision: Fail to reject H0")
-    print("Conclusion: There is no significant evidence that 2-day strength is lower.")
+    print("Conclusion: No significant association exists between promotion status and company origin.")

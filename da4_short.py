@@ -1,17 +1,33 @@
 import pandas as pd
+import math
+from scipy.stats import t
 
-data = pd.read_csv("sat_score.csv")
+data = pd.read_csv("InternetMobileTime.csv")
 
-total_students = len(data)
+sample = data["mobile_time_minutes"]
 
-below_800 = (data["sat_score"] < 800).sum()
-above_1300 = (data["sat_score"] > 1300).sum()
+reference_mean = 144
+alpha = 0.05
 
-p_below_800 = below_800 / total_students
-p_above_1300 = above_1300 / total_students
+n = len(sample)
+df = n - 1
 
-print("Total students:", total_students)
-print("Students below 800:", below_800)
-print("Probability below 800:", round(p_below_800, 4))
-print("Students above 1300:", above_1300)
-print("Probability above 1300:", round(p_above_1300, 4))
+sample_mean = sample.mean()
+sample_std = sample.std()
+
+t_value = (sample_mean - reference_mean) / (sample_std / math.sqrt(n))
+
+critical_t = t.ppf(1 - alpha / 2, df)
+
+print("Sample mean:", round(sample_mean, 2))
+print("Sample standard deviation:", round(sample_std, 2))
+print("Degrees of freedom =", df)
+print("Calculated t-value:", round(t_value, 4))
+print("Critical t-value:", round(critical_t, 4))
+
+if abs(t_value) > critical_t:
+    print("Decision: Reject H0")
+    print("Conclusion: Mean mobile time differs significantly from 144 minutes.")
+else:
+    print("Decision: Fail to reject H0")
+    print("Conclusion: No significant evidence that mean mobile time differs from 144 minutes.")

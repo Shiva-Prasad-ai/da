@@ -1,34 +1,35 @@
 import pandas as pd
-from scipy.stats import chi2_contingency, chi2
+from scipy.stats import f_oneway, f
 
-data = {
-    "Promoted": [15, 16],
-    "Not_Promoted": [9, 15]
-}
+df = pd.read_csv("AOVData.csv")
 
-companies = ["A", "B"]
-
-table = pd.DataFrame(data, index=companies)
-
-chi_square, dof, expected = chi2_contingency(table, correction=False)
+petrol = df[df["fuel_type"] == "Petrol"]["carbon_emission_gkm"]
+diesel = df[df["fuel_type"] == "Diesel"]["carbon_emission_gkm"]
+cng = df[df["fuel_type"] == "CNG"]["carbon_emission_gkm"]
 
 alpha = 0.05
 
-critical_value = chi2.ppf(1 - alpha, dof)
+f_value, p_value = f_oneway(petrol, diesel, cng)
 
-print("Observed Frequencies:")
-print(table)
+k = 3
+n = len(df)
 
-print("\nExpected Frequencies:")
-print(expected.round(2))
+df_between = k - 1
+df_within = n - k
 
-print("\nDegrees of freedom:", dof)
-print("Calculated Chi-Square:", round(chi_square, 4))
-print("Critical Chi-Square:", round(critical_value, 4))
+critical_f = f.ppf(1 - alpha, df_between, df_within)
 
-if chi_square > critical_value:
+print("Mean Petrol:", round(petrol.mean(), 2))
+print("Mean Diesel:", round(diesel.mean(), 2))
+print("Mean CNG:", round(cng.mean(), 2))
+print("Degrees of freedom between:", df_between)
+print("Degrees of freedom within:", df_within)
+print("Calculated F-value:", round(f_value, 4))
+print("Critical F-value:", round(critical_f, 4))
+
+if f_value > critical_f:
     print("Decision: Reject H0")
-    print("Conclusion: Promotion status is associated with company origin.")
+    print("Conclusion: Mean carbon emission differs significantly across fuel types.")
 else:
     print("Decision: Fail to reject H0")
-    print("Conclusion: No significant association exists between promotion status and company origin.")
+    print("Conclusion: No significant difference exists in mean carbon emission across fuel types.")
