@@ -1,20 +1,22 @@
 import pandas as pd
+from sklearn.linear_model import LinearRegression
 
-df = pd.read_csv("laptops.csv")
+df = pd.read_csv("laptops_1.csv")
 
-numeric_cols = df.select_dtypes(include="number").columns
-corr_matrix = df[numeric_cols].corr()
+X = df.drop(columns=["laptop_id", "price_inr"])
+y = df["price_inr"]
 
-price_corr = corr_matrix["price"].sort_values(ascending=False)
+X = pd.get_dummies(X, columns=["brand", "processor"], drop_first=True)
 
-print("Correlation Matrix:")
-print(corr_matrix.round(3))
+model = LinearRegression()
+model.fit(X, y)
 
-print("\nCorrelation with Laptop Price:")
-print(price_corr.round(4))
+predicted_price = model.predict(X)
 
-other_factors = price_corr.drop("price")
-strongest = other_factors.abs().idxmax()
+result = pd.DataFrame({
+    "Actual_Price": y.head(10),
+    "Predicted_Price": predicted_price[:10].round(2)
+})
 
-print("\nStrongest Relationship with Price:")
-print(strongest, "=", round(other_factors[strongest], 4))
+print("First 10 Actual and Predicted Laptop Prices")
+print(result)
