@@ -1,0 +1,9 @@
+Program 4 — Basic Visualizations: Bar Chart, Column Chart, Pie Chart
+
+Aim: Visualize sales data using basic chart types. Load the All_Sales table from Experiment 3.
+
+A. Column Chart (total sales by category): Go to Report View → select Clustered Column Chart → drag Category to X-axis → drag Total Sales to Y-axis.
+
+B. Bar Chart (sales by product): Select Bar Chart → drag ProductName to the category/axis field → drag Total Sales to the value field.
+
+C. Pie Chart (payment mode contribution): Select Pie Chart → drag PaymentMode to Legend → drag Total Sales to Values.

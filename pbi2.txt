@@ -1,0 +1,16 @@
+Program 2 — Clean and Transform Data Using Power Query Editor
+
+Aim: Clean and transform the dataset using Power Query Editor.
+
+Procedure:
+
+* Step 1: Open the Power BI file from Experiment 1.
+* Step 2: Home → Transform Data (opens Power Query Editor).
+* Step 3: Select Sales_2025 in the Queries pane; observe column names, data types, missing values, duplicates.
+* Step 4 – Change Data Types: OrderID→Text, OrderDate→Date, ProductID→Text, CustomerID→Text, StoreID→Text, Quantity→Whole Number, UnitPrice→Decimal, SalesAmount→Decimal, PaymentMode→Text (select column → click data type icon → choose type).
+* Step 5 – Rename a Column: Right-click SalesAmount → Rename → Total Sales.
+* Step 6 – Filter Data: Open the PaymentMode dropdown → select only the required values → OK.
+* Step 7 – Remove an Unnecessary Column: Right-click an unneeded column → Remove.
+* Step 8 – Create a Custom Column: Add Column → Custom Column → name it OrderValue → formula [Quantity] * [UnitPrice].
+* Step 9: Observe the Applied Steps panel recording each transformation.
+* Step 10 – Load the Data: Home → Close & Apply.

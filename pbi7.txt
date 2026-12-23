@@ -1,0 +1,21 @@
+Program 7 — Drill-Through Pages and Bookmarks
+
+Aim: Create drill-through pages and bookmarks for navigation and detailed analysis.
+
+Part A – Drill-Through:
+
+* Step 1: + New Page → rename it "Product Details".
+* Step 2: On that page, find the Drill-through field area → drag ProductName into it.
+* Step 3: Add visuals — Card → Total Sales, Card → Quantity, Column Chart → Sales by Month, Table → Order details.
+* Step 4: Add a Back button to return to the main report page.
+* Step 5: Test — on the main sales chart, right-click a product → Drill through → Product Details.
+
+Part B – Bookmarks:
+
+* Step 1: Create a report page with several visuals.
+* Step 2: View → Bookmarks.
+* Step 3: Arrange the report in the desired state.
+* Step 4: Add Bookmark → rename "Sales Overview".
+* Step 5: Change visible visuals/slicer selections → create bookmark "Product Analysis".
+* Step 6: Create a third bookmark "Regional Analysis".
+* Step 7: Add buttons and assign each to its bookmark so the user can click between Sales Overview → Product Analysis → Regional Analysis.

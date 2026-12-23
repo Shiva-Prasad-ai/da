@@ -1,0 +1,9 @@
+Program 5 — Cards, Maps, and Matrices
+
+Aim: Create advanced visualizations using Cards, Maps, and Matrix visuals.
+
+A. Card Visual: Select Card → drag Total Sales to it (shows total sales). Create another Card for Quantity (shows total quantity sold).
+
+B. Map Visual: Select a Map visual → drag State or City to Location → drag Total Sales to the size/value field → observe geographic distribution.
+
+C. Matrix Visual (sales by state and category): Select Matrix → drag State to Rows → drag Category to Columns → drag Total Sales to Values.

@@ -1,0 +1,9 @@
+Program 1 — Install Power BI Desktop, Explore Interface, Load Excel Data
+
+Aim: Install Power BI Desktop, explore its basic interface, and load data from an Excel workbook.
+
+Procedure:
+
+* Step 1 – Install Power BI Desktop: Open a browser → go to the official Power BI download page → download and install Power BI Desktop → launch it.
+* Step 2 – Explore the Interface: Identify the Home ribbon, Report View, Table/Data View, Model View, Visualizations pane, Data/Fields pane, Filters pane, and Report canvas.
+* Step 3 – Load Excel Data: Home → Get Data → Excel Workbook → select PowerBI_Part_B_Lab_Dataset.xlsx → Open → in the Navigator window select Sales_2025 → Load.

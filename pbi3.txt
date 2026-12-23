@@ -1,0 +1,23 @@
+Program 3 — Combine Data from Multiple Tables Using Power Query
+
+Aim: Combine data from multiple tables using Append and Merge.
+
+Part A – Append:
+
+* Step 1: Open Transform Data.
+* Step 2: Home → Append Queries → Append Queries as New.
+* Step 3: Select Sales_2025 and Sales_2026.
+* Step 4: Click OK.
+* Step 5: Rename the new query All_Sales.
+
+Part B – Merge:
+
+* Step 1: Select All_Sales.
+* Step 2: Home → Merge Queries → Merge Queries as New.
+* Step 3: Select Products.
+* Step 4: Select the common field ProductID in both tables.
+* Step 5: Select the appropriate join.
+* Step 6: Click OK.
+* Step 7: An expandable column with the matched Products table appears.
+* Step 8: Click the expand icon.
+* Step 9: Select ProductName, Category, UnitPrice → OK.

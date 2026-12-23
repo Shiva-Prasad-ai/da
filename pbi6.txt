@@ -1,0 +1,17 @@
+Program 6 — Slicers and Filters
+
+Aim: Improve dashboard interactivity using slicers and filters.
+
+Slicer procedure:
+
+* Step 1: Open the report page.
+* Step 2: Select Slicer.
+* Step 3: Drag Category into the slicer.
+* Step 4: Select "Electronics" from the slicer and observe other visuals respond.
+* Create a second slicer using State.
+
+Filters:
+
+* Visual-level: Select a visual → Filters pane → add Category → choose the value (only that visual is affected).
+* Page-level: Filters pane → add State under Page filters → select a state (all visuals on that page are affected).
+* Report-level: Add a field under Report filters (applies across the whole report).
