@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 
-df = pd.read_csv("laptops_1.csv")
+df = pd.read_csv("laptop.csv")
 
 X = df.drop(columns=["laptop_id", "price_inr"])
 y = df["price_inr"]
